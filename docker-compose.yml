@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: postgres_fgr
+    restart: always
+
+    environment:
+      POSTGRES_DB: fgr_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./beFGR
+    container_name: fastapi_fgr
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - postgres
+
+    volumes:
+      - ./beFGR:/app
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: fgr_db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+
+  frontend:
+    build: ./feFGR
+    container_name: vue_fgr
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./feFGR:/app
+      - /app/node_modules
+
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
