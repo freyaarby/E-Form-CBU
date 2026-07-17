@@ -1,6 +1,6 @@
 <script>
-import HeaderForm from '../../components/HeaderForm.vue'
-import api from "../../api/axios";
+import HeaderForm from "../../../components/HeaderForm.vue";
+import api from "../../../api/axios.js";
 
 export default {
   name: 'FormGoodReturn',
@@ -96,13 +96,14 @@ export default {
       <!-- Header -->
       <HeaderForm />
 
+      <Transition name="popup" appear>
       <!-- Kontainer Utama Form -->
       <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border-0 position-relative">
         
         <!-- Judul Form & Badge Dokumen -->
-        <div class="d-flex justify-content-between mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
           <h4 class="fw-bold mb-0 text-dark">Form Good Return</h4>
-          <span class="badge bg-primary px-3 py-2 font-monospace rounded-pill" style="font-size: 0.75rem;">
+          <span class="document-badge" style="font-size: 0.75rem;">
             {{ documentNo }}
           </span>
         </div>
@@ -189,9 +190,9 @@ export default {
                 <tr class="bg-primary text-white" style="font-size: 0.85rem;">
                   <th style="width: 50px;">No</th>
                   <th class="text-start" style="min-width: 180px;">Nama Barang</th>
+                  <th style="width: 120px;">Lot No</th>
                   <th style="width: 75px;">Jumlah</th>
                   <th style="width: 75px;">UoM</th>
-                  <th style="width: 90px;">Lot No</th>
                   <th class="text-start" style="min-width: 160px;">Keterangan</th>
                   <th style="width: 45px;"></th>
                 </tr>
@@ -259,6 +260,7 @@ export default {
         </div>
 
       </div>
+      </Transition>
     </div>
   </div>
 </template>
@@ -288,4 +290,31 @@ export default {
 .transition-all {
   transition: all 0.2s ease;
 }
+
+.popup-enter-active {
+  transition: all .35s ease;
+}
+
+.popup-enter-from {
+  opacity: 0;
+  transform: translateY(20px) scale(.96);
+}
+
+.popup-enter-to {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.document-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: #0d6efd;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
 </style>

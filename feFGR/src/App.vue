@@ -1,8 +1,9 @@
 <script setup>
   import HeaderForm from './components/HeaderForm.vue';
-  import Dashboard from './views/DashboardViews/Dashboard.vue';
-  import FormGoodReturn from './views/DriverViews/FormGoodReturn.vue';
-  import PreviewGoodReturn from './views/GoodReturnViews/PreviewGoodReturn.vue';
+  import Dashboard from './views/Dashboard.vue';
+  import InputBAP from './views/Forms/BAPForm/InputBAP.vue';
+  import InputFormGoodReturn from './views/Forms/GoodReturnForm/InputFormGoodReturn.vue';
+  import PreviewGoodReturn from './views/Forms/GoodReturnForm/PreviewGoodReturn.vue';
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script>
-import HeaderForm from '../../components/HeaderForm.vue'
-import api from "../../api/axios";
+import HeaderForm from "../../../components/HeaderForm.vue";
+import api from "../../../api/axios.js";
 
 export default {
   name: 'PreviewGoodReturn',

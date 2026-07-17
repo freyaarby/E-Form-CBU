@@ -2,9 +2,7 @@ from fastapi import APIRouter
 from fastapi import Depends
 
 from sqlalchemy.orm import Session
-
 from app.database import get_db
-
 from app.schemas.good_return import (
     GoodReturnCreate,
     GoodReturnResponse
@@ -17,7 +15,6 @@ router = APIRouter(
     prefix="/good-return",
     tags=["Good Return"]
 )
-
 
 @router.post(
     "",

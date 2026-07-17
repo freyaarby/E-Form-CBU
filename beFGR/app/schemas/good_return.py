@@ -7,7 +7,7 @@ class GoodReturnItemCreate(BaseModel):
     name: str
     qty: Decimal
     uom: str
-    lot: str
+    lot: date
     note: str
 
 class GoodReturnCreate(BaseModel):

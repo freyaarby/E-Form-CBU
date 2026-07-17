@@ -1,5 +1,4 @@
 from sqlalchemy.orm import Session
-
 from app.models.good_return import GoodReturn
 from app.models.good_return_item import GoodReturnItem
 
@@ -47,7 +46,6 @@ def create_good_return(db: Session, data):
     db.refresh(header)
 
     for item in data.items:
-
         detail = GoodReturnItem(
             good_return_id=header.id,
             item_name=item.name,
@@ -58,7 +56,6 @@ def create_good_return(db: Session, data):
         )
 
         db.add(detail)
-
     db.commit()
 
     return header
